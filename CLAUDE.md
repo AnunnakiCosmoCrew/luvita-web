@@ -80,8 +80,8 @@ configuration and the DNS records.
 ## Production does not depend on a local machine
 
 The founder's rule for every Luvita repository (2026-12-12): production is as independent of any
-local environment as it can be. It is the Twelve-Factor App approach (dev/prod parity, settings in
-the environment) plus infrastructure as code.
+local environment as it can be. It is the Twelve-Factor App approach (all twelve factors, listed
+at the end of this section) plus infrastructure as code.
 
 Apply each point where it fits this repository. A static site, a library or an app that runs on
 the user's own device has no live server, but its build and release still come from CI. Where a
@@ -109,6 +109,37 @@ states today's setup: work towards the goal and don't break today's setup.
   body. The review treats a missing reason as a finding.
 
 Here that pipeline is `ci.yml` on every pull request and `deploy.yml` on `main` (see "Conventions" above).
+
+### The twelve factors here
+
+All twelve Twelve-Factor rules, one line each for this repository. Where a line above already
+says it, the list points there. This is a static site on GitHub Pages with no live server, so
+several factors say what holds instead.
+
+1. **Codebase:** this repository is the one codebase of the luvita.tr site, and deploys come only
+   from `deploy.yml` (a push to `main`, the daily rebuild, or a manual `workflow_dispatch` run).
+   Code from another repository is moved here or published as a package, never copied by hand.
+2. **Dependencies:** every dependency is declared in `package.json` and pinned by
+   `package-lock.json` (`npm ci`), and `.nvmrc` pins Node; nothing is assumed from the Mac.
+3. **Config:** the site needs no runtime secrets; build settings live in `astro.config.mjs` and
+   identity constants in `src/lib/site.ts`, never in a file on one machine (above).
+4. **Backing services:** not a server here: the built site calls nothing at run time (Hard rules).
+   GitHub Pages serves it and Cloudflare proxies luvita.tr; `README.md` records the domain and DNS.
+5. **Build, release, run:** `deploy.yml` builds `dist/` once on `main` and publishes that exact
+   artifact to GitHub Pages (above). Nothing is changed by hand on the live site.
+6. **Processes:** not a server here: the site is static files and keeps no state.
+7. **Port binding:** not a server here: GitHub Pages serves the files; `npm run preview` binds a
+   port only for a local look.
+8. **Concurrency:** not a server here: GitHub Pages and Cloudflare carry the load.
+9. **Disposability:** not a server here: any deploy can be replaced by the next build of `main`.
+10. **Dev/prod parity:** `ci.yml` and `deploy.yml` run the same `npm ci`, `npm run check` and
+    `npm run build`, and a local run uses the Node version in `.nvmrc` (above). Known gap: the
+    brand and claim check runs only in `ci.yml` on pull requests, so a push to `main` or the daily
+    rebuild publishes without it.
+11. **Logs:** not a server here: visits are counted only server-side by Cloudflare's zone HTTP
+    analytics (Hard rules); the site writes no logs and nothing secret is in the build output.
+12. **Admin processes:** one-off and repeated tasks (the daily rebuild, the brand and claim check)
+    run from this repository's code through CI, never by hand from a laptop against the live site.
 
 ## Design brief
 
