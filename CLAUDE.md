@@ -116,9 +116,9 @@ All twelve Twelve-Factor rules, one line each for this repository. Where a line 
 says it, the list points there. This is a static site on GitHub Pages with no live server, so
 several factors say what holds instead.
 
-1. **Codebase:** this repository is the one codebase of the luvita.tr site, and every deploy is a
-   build of `main`. Code from another repository is moved here or published as a package, never
-   copied by hand.
+1. **Codebase:** this repository is the one codebase of the luvita.tr site, and deploys come only
+   from `deploy.yml` (a push to `main`, the daily rebuild, or a manual `workflow_dispatch` run).
+   Code from another repository is moved here or published as a package, never copied by hand.
 2. **Dependencies:** every dependency is declared in `package.json` and pinned by
    `package-lock.json` (`npm ci`), and `.nvmrc` pins Node; nothing is assumed from the Mac.
 3. **Config:** the site needs no runtime secrets; build settings live in `astro.config.mjs` and
@@ -133,7 +133,9 @@ several factors say what holds instead.
 8. **Concurrency:** not a server here: GitHub Pages and Cloudflare carry the load.
 9. **Disposability:** not a server here: any deploy can be replaced by the next build of `main`.
 10. **Dev/prod parity:** `ci.yml` and `deploy.yml` run the same `npm ci`, `npm run check` and
-    `npm run build`, and a local run uses the Node version in `.nvmrc` (above).
+    `npm run build`, and a local run uses the Node version in `.nvmrc` (above). Known gap: the
+    brand and claim check runs only in `ci.yml` on pull requests, so a push to `main` or the daily
+    rebuild publishes without it.
 11. **Logs:** not a server here: visits are counted only server-side by Cloudflare's zone HTTP
     analytics (Hard rules); the site writes no logs and nothing secret is in the build output.
 12. **Admin processes:** one-off and repeated tasks (the daily rebuild, the brand and claim check)
