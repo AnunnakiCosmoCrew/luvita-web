@@ -32,7 +32,8 @@ export interface AboutCopy {
   products: Record<'umay' | 'pelerin' | 'cosmocrew', string>;
   workHeading: string;
   workLead: string;
-  work: string[];
+  /** The constitution's four values, each in one or two sentences. */
+  values: { name: string; text: string }[];
   vision: string;
   companyHeading: string;
   /** The founder sentences, split around the linked name. */
@@ -61,11 +62,24 @@ export const about: Record<Locale, AboutCopy> = {
     },
     workHeading: 'How we work',
     workLead:
-      'We build for real problems, and we give the whole job the same care, including the parts nobody sees.',
-    work: [
-      'Trust comes first: you should be able to trust our products as you would trust one of your own employees.',
-      'No product is flawless. We ship, say what is not right yet, and keep fixing it. When something we made is wrong, we find the cause and correct it.',
-      'Each product is made, tested and kept running by the same workshop, long after the day it ships.',
+      'Real problems, solved with a craftsman\u2019s care, including the parts nobody sees.',
+    values: [
+      {
+        name: 'Trust',
+        text: 'Trust comes first: you should be able to trust our products as you would trust one of your own employees. Nothing happens to you or your data that you did not knowingly agree to.',
+      },
+      {
+        name: 'Care',
+        text: 'We do the whole job, including the parts nobody checks. We fix the cause, not the symptom, and when something we shaped is wrong we fix it, whether or not anyone pays.',
+      },
+      {
+        name: 'Learning',
+        text: 'We follow science and technology and ask of each new thing how it can solve a real problem. We keep what we learned and replace what we built.',
+      },
+      {
+        name: 'Belief',
+        text: 'We do work we believe in, and we look for the same belief in the people we work with.',
+      },
     ],
     vision:
       'We will know it has worked when what we build is so much a part of people\u2019s days that they would miss it the morning it was gone.',
@@ -93,11 +107,24 @@ export const about: Record<Locale, AboutCopy> = {
     },
     workHeading: 'Nasıl çalışıyoruz',
     workLead:
-      'Gerçek sorunlar için çalışırız ve işin tamamına aynı özeni gösteririz; kimsenin görmediği kısımlarına da.',
-    work: [
-      'Önce güven gelir: ürünlerimize, kendi çalışanınıza güvendiğiniz gibi güvenebilmelisiniz.',
-      'Kusursuz ürün yoktur. Yayınlarız, henüz iyi olmayanı söyleriz ve düzeltmeyi sürdürürüz. Yaptığımız bir şey yanlışsa nedenini bulur, düzeltiriz.',
-      'Her ürünü biz geliştirir, biz dener, yayınlandıktan yıllar sonra da biz yaşatırız.',
+      'Gerçek sorunları bir zanaatkârın özeniyle çözeriz; kimsenin görmediği kısımlar da buna dahildir.',
+    values: [
+      {
+        name: 'Güven',
+        text: 'Önce güven gelir: ürünlerimize, kendi çalışanınıza güvendiğiniz gibi güvenebilmelisiniz. Size ve verinize, bilerek onay vermediğiniz hiçbir şey olmaz.',
+      },
+      {
+        name: 'Özen',
+        text: 'İşin tamamını yaparız, kimsenin bakmayacağı kısımlarını da. Bir sorunun belirtisini değil nedenini düzeltiriz; biçim verdiğimiz bir şey yanlışsa, karşılığında ödeme olsun olmasın düzeltiriz.',
+      },
+      {
+        name: 'Öğrenme',
+        text: 'Bilimi ve teknolojiyi izler, her yenilikte gerçek bir sorunu nasıl çözebileceğini sorarız. Öğrendiğimizi saklar, yaptığımızı daha iyisiyle değiştiririz.',
+      },
+      {
+        name: 'İnanç',
+        text: 'İnandığımız işi yaparız; birlikte çalışacağımız insanlarda da önce bu inancı ararız.',
+      },
     ],
     vision:
       'Bir ürünümüz yarın ortadan kalksa yokluğu aranıyorsa, işimizi yapmışız demektir.',
