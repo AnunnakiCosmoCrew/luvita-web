@@ -70,16 +70,9 @@ const rows = ORDER.map((key) => {
 
       <h2>{copy.workHeading}</h2>
       <p>{copy.workLead}</p>
-      <dl class="made values">
-        {
-          copy.values.map((value) => (
-            <div>
-              <dt>{value.name}</dt>
-              <dd>{value.text}</dd>
-            </div>
-          ))
-        }
-      </dl>
+      <p>
+        {copy.valuesLink.before}<a href={localizedPath(locale, locale === 'tr' ? 'degerlerimiz' : 'values')}>{copy.valuesLink.link}</a>{copy.valuesLink.after}
+      </p>
       <p>{copy.vision}</p>
 
       <h2>{copy.companyHeading}</h2>
@@ -129,11 +122,6 @@ const rows = ORDER.map((key) => {
   .made dd {
     margin: 0;
     line-height: var(--lh-body);
-  }
-
-  .values dt {
-    color: var(--c-ink);
-    font-weight: 550;
   }
 
   .state {

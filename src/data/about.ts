@@ -32,8 +32,8 @@ export interface AboutCopy {
   products: Record<'umay' | 'pelerin' | 'cosmocrew', string>;
   workHeading: string;
   workLead: string;
-  /** The constitution's four values, each in one or two sentences. */
-  values: { name: string; text: string }[];
+  /** The line that links to the values page, split around the link. */
+  valuesLink: { before: string; link: string; after: string };
   vision: string;
   companyHeading: string;
   /** The founder sentences, split around the linked name. */
@@ -63,24 +63,7 @@ export const about: Record<Locale, AboutCopy> = {
     workHeading: 'How we work',
     workLead:
       'Real problems, solved with a craftsman\u2019s care, including the parts nobody sees.',
-    values: [
-      {
-        name: 'Trust',
-        text: 'Trust comes first: you should be able to trust our products as you would trust one of your own employees. Nothing happens to you or your data that you did not knowingly agree to.',
-      },
-      {
-        name: 'Care',
-        text: 'Our standard is care, not perfection. We go to the cause of every problem and fix it for good, and we stand behind our products long after they ship.',
-      },
-      {
-        name: 'Learning',
-        text: 'We follow science and technology and ask of each new thing how it can solve a real problem. We keep what we learned and replace what we built.',
-      },
-      {
-        name: 'Belief',
-        text: 'We do work we believe in, and we look for the same belief in the people we work with.',
-      },
-    ],
+    valuesLink: { before: 'Trust, care, learning and belief: ', link: 'read our values', after: '.' },
     vision:
       'We will know it has worked when what we build is so much a part of people\u2019s days that they would miss it the morning it was gone.',
     companyHeading: 'The company',
@@ -108,24 +91,7 @@ export const about: Record<Locale, AboutCopy> = {
     workHeading: 'Nasıl çalışıyoruz',
     workLead:
       'Gerçek sorunları bir zanaatkârın özeniyle çözeriz; kimsenin görmediği kısımlar da buna dahildir.',
-    values: [
-      {
-        name: 'Güven',
-        text: 'Önce güven gelir: ürünlerimize, kendi çalışanınıza güvendiğiniz gibi güvenebilmelisiniz. Size ve verinize, bilerek onay vermediğiniz hiçbir şey olmaz.',
-      },
-      {
-        name: 'Özen',
-        text: 'Standardımız özen, mükemmeliyetçilik değil. Her sorunun kaynağına iner, kalıcı biçimde çözeriz; ürünlerimizin yayınlandıktan sonra da arkasında dururuz.',
-      },
-      {
-        name: 'Öğrenme',
-        text: 'Bilimi ve teknolojiyi izler, her yenilikte gerçek bir sorunu nasıl çözebileceğini sorarız. Öğrendiğimizi saklar, yaptığımızı daha iyisiyle değiştiririz.',
-      },
-      {
-        name: 'İnanç',
-        text: 'İnandığımız işi yaparız; birlikte çalışacağımız insanlarda da önce bu inancı ararız.',
-      },
-    ],
+    valuesLink: { before: 'Güven, özen, öğrenme ve inanç: ', link: 'değerlerimizi okuyun', after: '.' },
     vision:
       'Bir ürünümüz yarın ortadan kalksa yokluğu aranıyorsa, işimizi yapmışız demektir.',
     companyHeading: 'Şirket',
