@@ -1,0 +1,143 @@
+---
+/**
+ * The About page (LW-74), both locales; copy lives in src/data/about.ts.
+ *
+ * Each product's state line is built from src/data/products.ts and
+ * src/data/releases.json, exactly as on the home page, so this page never
+ * carries a state or a date of its own. Product names link where the home
+ * page links them (src/data/home.ts).
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Prose from './Prose.astro';
+import { about, FOUNDER_NAME, FOUNDER_URL } from '../data/about';
+import { home } from '../data/home';
+import { products } from '../data/products';
+import releases from '../data/releases.json';
+import { buildToday, stateLine } from '../lib/state-line';
+import { localizedPath, type Locale } from '../i18n';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const copy = about[locale];
+const today = buildToday();
+const releaseDates = releases as unknown as Record<string, string | null>;
+
+type Key = keyof typeof copy.products;
+const ORDER: Key[] = ['umay', 'pelerin', 'cosmocrew'];
+const rows = ORDER.map((key) => {
+  const product = products.find((p) => p.key === key);
+  if (!product) throw new Error(`About page: no product "${key}" in products.ts`);
+  const url = home[locale].products[key].site;
+  if (!url) throw new Error(`About page: no site URL for "${key}" (${locale})`);
+  return {
+    name: product.name,
+    url,
+    state: stateLine(product.state[locale], releaseDates[key], today, locale),
+    text: copy.products[key],
+  };
+});
+---
+
+<BaseLayout
+  locale={locale}
+  title={copy.title}
+  description={copy.description}
+  paths={{ tr: 'hakkimizda', en: 'about' }}
+>
+  <section class="container company-page">
+    <h1>{copy.heading}</h1>
+
+    <Prose>
+      <p>{copy.lead}</p>
+
+      <h2>{copy.productsHeading}</h2>
+      <dl class="made">
+        {
+          rows.map((row) => (
+            <div>
+              <dt>
+                <a class="text-link" href={row.url} rel="noopener noreferrer">{row.name}</a>
+                <span class="state mono">{row.state}</span>
+              </dt>
+              <dd>{row.text}</dd>
+            </div>
+          ))
+        }
+      </dl>
+
+      <h2>{copy.workHeading}</h2>
+      <p>{copy.workLead}</p>
+      <dl class="made values">
+        {
+          copy.values.map((value) => (
+            <div>
+              <dt>{value.name}</dt>
+              <dd>{value.text}</dd>
+            </div>
+          ))
+        }
+      </dl>
+      <p>{copy.vision}</p>
+
+      <h2>{copy.companyHeading}</h2>
+      <p>
+        {copy.founder.before}<a href={FOUNDER_URL} rel="noopener noreferrer">{FOUNDER_NAME}</a>{copy.founder.after}
+      </p>
+      <p>
+        {copy.contact.before}<a href={localizedPath(locale, locale === 'tr' ? 'iletisim' : 'contact')}>{copy.contact.link}</a>{copy.contact.after}
+      </p>
+    </Prose>
+  </section>
+</BaseLayout>
+
+<style>
+  .company-page {
+    padding-block: var(--sp-5) var(--sp-6);
+  }
+
+  h1 {
+    font-size: var(--fs-hero);
+    line-height: var(--lh-snug);
+    max-width: 26ch;
+    margin-block: var(--sp-4) var(--sp-6);
+  }
+
+  .made {
+    margin-bottom: var(--sp-5);
+  }
+
+  .made > div {
+    padding-block: var(--sp-4);
+    border-top: var(--rule-thin) solid var(--c-rule);
+  }
+
+  .made > div:last-child {
+    border-bottom: var(--rule-thin) solid var(--c-rule);
+  }
+
+  .made dt {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--sp-1) var(--sp-4);
+    margin-bottom: var(--sp-2);
+  }
+
+  .made dd {
+    margin: 0;
+    line-height: var(--lh-body);
+  }
+
+  .values dt {
+    color: var(--c-ink);
+    font-weight: 550;
+  }
+
+  .state {
+    color: var(--c-muted);
+    line-height: var(--lh-snug);
+  }
+</style>
