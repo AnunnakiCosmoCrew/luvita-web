@@ -93,7 +93,7 @@ export const about: Record<Locale, AboutCopy> = {
       'Gerçek sorunları bir zanaatkârın özeniyle çözeriz; kimsenin görmediği kısımlar da buna dahildir.',
     valuesLink: { before: 'Güven, özen, öğrenme ve inanç: ', link: 'değerlerimizi okuyun', after: '.' },
     vision:
-      'Bir ürünümüz yarın ortadan kalksa yokluğu aranıyorsa, işimizi yapmışız demektir.',
+      'Yarın ortadan kalksa yokluğunu arayacağınız ürünler geliştirmek istiyoruz.',
     companyHeading: 'Şirket',
     founder: {
       before: 'Luvita\u2019yı 2026\u2019da ',
