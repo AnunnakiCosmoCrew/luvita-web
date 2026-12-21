@@ -1,0 +1,84 @@
+---
+/**
+ * The Values page, both locales; copy lives in src/data/values.ts. Linked
+ * from the About page's "How we work" block.
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Prose from './Prose.astro';
+import { valuesPage } from '../data/values';
+import { localizedPath, type Locale } from '../i18n';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const copy = valuesPage[locale];
+---
+
+<BaseLayout
+  locale={locale}
+  title={copy.title}
+  description={copy.description}
+  paths={{ tr: 'degerlerimiz', en: 'values' }}
+>
+  <section class="container values-page">
+    <h1>{copy.heading}</h1>
+
+    <Prose>
+      <p>{copy.lead}</p>
+
+      <dl class="values">
+        {
+          copy.values.map((value) => (
+            <div>
+              <dt>{value.name}</dt>
+              <dd>{value.text}</dd>
+            </div>
+          ))
+        }
+      </dl>
+
+      <p>
+        {copy.back.before}<a href={localizedPath(locale, locale === 'tr' ? 'hakkimizda' : 'about')}>{copy.back.link}</a>{copy.back.after}
+      </p>
+    </Prose>
+  </section>
+</BaseLayout>
+
+<style>
+  .values-page {
+    padding-block: var(--sp-5) var(--sp-6);
+  }
+
+  h1 {
+    font-size: var(--fs-hero);
+    line-height: var(--lh-snug);
+    max-width: 26ch;
+    margin-block: var(--sp-4) var(--sp-6);
+  }
+
+  .values {
+    margin-bottom: var(--sp-5);
+  }
+
+  .values > div {
+    padding-block: var(--sp-4);
+    border-top: var(--rule-thin) solid var(--c-rule);
+  }
+
+  .values > div:last-child {
+    border-bottom: var(--rule-thin) solid var(--c-rule);
+  }
+
+  .values dt {
+    color: var(--c-ink);
+    font-weight: 550;
+    margin-bottom: var(--sp-2);
+  }
+
+  .values dd {
+    margin: 0;
+    line-height: var(--lh-body);
+  }
+</style>
