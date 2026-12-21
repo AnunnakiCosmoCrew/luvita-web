@@ -70,7 +70,7 @@ export const about: Record<Locale, AboutCopy> = {
       },
       {
         name: 'Care',
-        text: 'We do the whole job, including the parts nobody checks. We fix the cause, not the symptom, and when something we shaped is wrong we fix it, whether or not anyone pays.',
+        text: 'We treat every job as the most important one, whatever the job is. When something needs fixing we go to its cause and fix it for good, and we stand behind our products long after they ship.',
       },
       {
         name: 'Learning',
@@ -115,7 +115,7 @@ export const about: Record<Locale, AboutCopy> = {
       },
       {
         name: 'Özen',
-        text: 'İşin tamamını yaparız, kimsenin bakmayacağı kısımlarını da. Bir sorunun belirtisini değil nedenini düzeltiriz; biçim verdiğimiz bir şey yanlışsa, karşılığında ödeme olsun olmasın düzeltiriz.',
+        text: 'Her işi, dünyanın en önemli işiymiş gibi yaparız. Bir sorunla karşılaştığımızda kaynağına iner, kalıcı biçimde çözeriz; ürünlerimizin yayınlandıktan sonra da arkasında dururuz.',
       },
       {
         name: 'Öğrenme',
