@@ -30,9 +30,11 @@ const ORDER: Key[] = ['umay', 'pelerin', 'cosmocrew'];
 const rows = ORDER.map((key) => {
   const product = products.find((p) => p.key === key);
   if (!product) throw new Error(`About page: no product "${key}" in products.ts`);
+  const url = home[locale].products[key].site;
+  if (!url) throw new Error(`About page: no site URL for "${key}" (${locale})`);
   return {
     name: product.name,
-    url: home[locale].products[key].site,
+    url,
     state: stateLine(product.state[locale], releaseDates[key], today, locale),
     text: copy.products[key],
   };
