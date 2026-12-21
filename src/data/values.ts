@@ -72,6 +72,6 @@ export const valuesPage: Record<Locale, ValuesCopy> = {
         text: 'İnandığımız işi yaparız; birlikte çalışacağımız insanlarda da önce bu inancı ararız.',
       },
     ],
-    back: { before: 'Luvita hakkında daha fazlası ', link: 'Hakkında sayfasında', after: '.' },
+    back: { before: 'Luvita\u2019yı daha yakından tanımak için ', link: 'Hakkında', after: ' sayfasına bakın.' },
   },
 };
