@@ -63,7 +63,7 @@ export const about: Record<Locale, AboutCopy> = {
     workLead:
       'We build for real problems, and we give the whole job the same care, including the parts nobody sees.',
     work: [
-      'Our products do not lie to the people who use them, and every page says what state a product is really in.',
+      'Trust comes first: our products tell the people who use them the truth, and every page says what state a product is really in.',
       'No product is flawless. We ship, say what is not right yet, and keep fixing it. When something we made is wrong, we find the cause and correct it.',
       'Each product is made, tested and kept running by the same workshop, long after the day it ships.',
     ],
@@ -95,7 +95,7 @@ export const about: Record<Locale, AboutCopy> = {
     workLead:
       'Gerçek sorunlar için çalışırız ve işin tamamına aynı özeni gösteririz; kimsenin görmediği kısımlarına da.',
     work: [
-      'Ürünlerimiz kullananlara yalan söylemez; her ürünün bugün hangi aşamada olduğunu olduğu gibi yazarız.',
+      'Önce güven gelir: ürünlerimiz kullananlara doğruyu söyler; her ürünün bugün hangi aşamada olduğunu olduğu gibi yazarız.',
       'Kusursuz ürün yoktur. Yayınlarız, henüz iyi olmayanı söyleriz ve düzeltmeyi sürdürürüz. Yaptığımız bir şey yanlışsa nedenini bulur, düzeltiriz.',
       'Her ürünü biz geliştirir, biz dener, yayınlandıktan yıllar sonra da biz yaşatırız.',
     ],
